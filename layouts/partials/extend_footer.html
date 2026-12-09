@@ -147,10 +147,11 @@ document.addEventListener('DOMContentLoaded', function() {
 .post-content pre.mermaid svg { max-width: 100%; height: auto; }
 .post-content .mermaid-figure figcaption { font-size: 0.85rem; color: var(--secondary); margin-top: 0.5rem; }
 .post-content pre.mermaid .node a { cursor: pointer; }
-.post-content .severity-badge { display: inline-block; padding: 0.05rem 0.4rem; border-radius: 999px; font-weight: 600; white-space: nowrap; }
-.post-content .severity-high { background: #d13438; color: #fff; }
-.post-content .severity-medium { background: #ff8c00; color: #1b1a19; }
-.post-content .severity-low { background: #fce100; color: #1b1a19; }
+.post-content .severity-label { font-weight: 600; white-space: nowrap; }
+.post-content .severity-label::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-inline-end: 0.35em; border-radius: 50%; background: var(--severity-color); vertical-align: 0.1em; }
+.post-content .severity-high { --severity-color: #d13438; }
+.post-content .severity-medium { --severity-color: #ff8c00; }
+.post-content .severity-low { --severity-color: #fce100; }
 </style>
 <noscript><style>.post-content pre.mermaid:not([data-processed]) { visibility: visible; text-align: left; }</style></noscript>
 <script>

@@ -1,1 +1,3 @@
-<span class="severity-badge severity-{{ .Get 0 | lower }}">{{ .Get 0 }}</span>
+{{- with .Get 0 -}}
+<span class="severity-label severity-{{ . | lower }}">{{ . }}</span>
+{{- end -}}
