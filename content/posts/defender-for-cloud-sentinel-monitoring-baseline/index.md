@@ -14,9 +14,24 @@ relative = true
 
 The [CVE Program](https://www.cve.org/About/Metrics) recorded 48,244 published CVEs in all of 2025. By noon UTC on 9 December 2026, the [CVE List snapshot](https://github.com/CVEProject/cvelistV5/releases/tag/cve_2026-12-09_1200Z) already contained **115,208 records published in 2026**. That last point on the chart is a year-to-date count by publication date, excluding rejected records.
 
-Those are disclosures, not attack counts. For an Azure team, the useful question is which of those vulnerabilities could give someone a route to **your identities, secrets, data or the endpoints that protect them**.
+Those are disclosures, not attack counts. For an Azure team, the useful question is which of those vulnerabilities could give someone a route to **your identities, secrets, data or the endpoints that protect them**. That route often starts with a CVE in an internet-facing app: the attacker gets code running on the workload, takes its managed identity token or app secrets, and uses them for **lateral movement** towards Key Vault, storage and eventually the control plane.
 
-In Azure that usually means Key Vaults, storage accounts, internet-facing servers and the control plane itself. The good news is you don't need a huge programme to get decent coverage. You need to tell your tools what matters, switch on the right detections and make sure the loud signals reach a human.
+```mermaid {caption="How one app CVE becomes an Azure incident."}
+flowchart LR
+    CVE["Unpatched CVE in an<br/>internet-facing app"]
+    EXEC["Code running<br/>on the workload"]
+    CRED["Managed identity token,<br/>app secrets, network access"]
+    KV["Key Vault<br/>secrets and keys"]
+    ST["Storage<br/>data and backups"]
+    CP["More identities<br/>and the control plane"]
+    CVE --> EXEC --> CRED
+    CRED --> KV
+    CRED --> ST
+    KV --> CP
+    click CRED "https://learn.microsoft.com/azure/defender-for-cloud/how-to-manage-attack-path" "Attack path analysis"
+```
+
+Defender CSPM's [attack path analysis](https://learn.microsoft.com/azure/defender-for-cloud/how-to-manage-attack-path) maps exactly these routes, from an exposed entry point to a critical target. The good news is you don't need a huge programme to get decent coverage. You need to tell your tools what matters, switch on the right detections and make sure the loud signals reach a human.
 
 This post is a starter baseline. It is deliberately light, so treat it as a day-one checklist rather than a complete detection strategy.
 
