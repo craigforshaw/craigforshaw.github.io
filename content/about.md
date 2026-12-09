@@ -5,10 +5,11 @@ url: "/about/"
 
 ## Craig Forshaw
 
-Cloud architect & Microsoft MVP who enjoys working with Azure security, DevOps, GitHub Advanced Security, and infrastructure as code. Always learning, always sharing.
+Cybersecurity architect & Microsoft MVP who enjoys working with Azure security, DevOps, GitHub Advanced Security, and infrastructure as code. Always learning, always sharing.
 
-- 💼 Senior Cloud Solutions Architect at [Atea](https://www.atea.no/)
+- 💼 Cybersecurity Architect at [REMA 1000](https://www.rema.no/)
 - 🏆 Microsoft MVP — Cloud Security
+- 🤝 Organiser of the Microsoft Security User Group
 - 🌍 Based in Norway
 - 🧭 Focus areas: Azure, Microsoft Security, DevOps, Infrastructure as Code
 
