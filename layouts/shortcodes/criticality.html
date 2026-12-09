@@ -1,0 +1,13 @@
+{{- $level := .Get 0 -}}
+{{- $filled := 1 -}}
+{{- if eq $level "Very High" -}}
+    {{- $filled = 4 -}}
+{{- else if eq $level "High" -}}
+    {{- $filled = 3 -}}
+{{- else if eq $level "Medium" -}}
+    {{- $filled = 2 -}}
+{{- end -}}
+<span class="criticality-indicator" role="img" aria-label="{{ $level }} criticality">
+    <span class="criticality-meter" aria-hidden="true">{{- range seq 4 -}}<span class="criticality-block{{ if le . $filled }} is-filled{{ end }}"></span>{{- end -}}</span>
+    <span>{{ $level }}</span>
+</span>
