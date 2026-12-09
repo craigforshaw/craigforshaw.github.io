@@ -111,10 +111,10 @@ flowchart LR
 
 ## Step 3: Tune Defender for Cloud alerts (carefully)
 
-Defender for Cloud alerts come in four severities: **High, Medium, Low and Informational**. A sensible baseline for the critical assets above is:
+Defender for Cloud alerts come in four severities: {{< severity "High" >}}, {{< severity "Medium" >}}, {{< severity "Low" >}} and Informational. A sensible baseline for the critical assets above is:
 
-- **High and Medium** alerts create an incident and page someone.
-- **Low** alerts create an incident only when the resource is a critical asset.
+- {{< severity "High" >}} and {{< severity "Medium" >}} alerts create an incident and page someone.
+- {{< severity "Low" >}} alerts create an incident only when the resource is a critical asset.
 - **Informational** alerts are for hunting and context.
 
 Make sure email notifications for High severity alerts go to a mailbox the SOC actually reads, rather than only the subscription owner.
@@ -150,7 +150,7 @@ Key Vault and Storage logs are **not on by default**. Create diagnostic settings
 
 From the Content Hub, install the **Azure Key Vault**, **Azure Activity** and **Microsoft Defender for Cloud** solutions. The Key Vault ones are a good start: *Sensitive Azure Key Vault operations* (deletes, purges and backups) and *Mass secret retrieval from Azure Key Vault*.
 
-Be aware that these template rules default to **Low** severity. Raise them to Medium or High when they target a critical asset.
+Be aware that these template rules default to {{< severity "Low" >}} severity. Raise them to {{< severity "Medium" >}} or {{< severity "High" >}} when they target a critical asset.
 
 ### Add a few of your own
 
