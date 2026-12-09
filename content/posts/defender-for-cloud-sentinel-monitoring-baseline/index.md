@@ -8,11 +8,13 @@ description = 'A light, practical starter baseline: which Azure resources to mar
 
 [cover]
 image = 'cover.png'
-alt = 'Published CVE records by year: 28,961 in 2023, 40,077 in 2024 and 48,244 in 2025.'
+alt = 'Published CVE records: 28,961 in 2023, 40,077 in 2024 and 48,244 in 2025. The line ends at 115,208 for 2026 through 9 December at 12:00 UTC, not a full-year total.'
 relative = true
 +++
 
-The [CVE Program](https://www.cve.org/About/Metrics) recorded 28,961 published CVEs in 2023, 40,077 in 2024 and 48,244 in 2025. Those are disclosures, not attack counts. For an Azure team, the useful question is which of those vulnerabilities could give someone a route to **your identities, secrets, data or the endpoints that protect them**.
+The [CVE Program](https://www.cve.org/About/Metrics) recorded 48,244 published CVEs in all of 2025. By noon UTC on 9 December 2026, the [CVE List snapshot](https://github.com/CVEProject/cvelistV5/releases/tag/cve_2026-12-09_1200Z) already contained **115,208 records published in 2026**. That last point on the chart is a year-to-date count by publication date, excluding rejected records.
+
+Those are disclosures, not attack counts. For an Azure team, the useful question is which of those vulnerabilities could give someone a route to **your identities, secrets, data or the endpoints that protect them**.
 
 In Azure that usually means Key Vaults, storage accounts, internet-facing servers and the control plane itself. The good news is you don't need a huge programme to get decent coverage. You need to tell your tools what matters, switch on the right detections and make sure the loud signals reach a human.
 
