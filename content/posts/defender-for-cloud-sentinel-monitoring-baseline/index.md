@@ -8,11 +8,11 @@ description = 'A light, practical starter baseline: which Azure resources to mar
 
 [cover]
 image = 'cover.png'
-alt = 'A shield connected to a Key Vault marked as a critical asset, a storage account, an endpoint and Microsoft Sentinel'
+alt = 'Published CVE records by year: 28,961 in 2023, 40,077 in 2024 and 48,244 in 2025.'
 relative = true
 +++
 
-Vulnerabilities and attacks are not slowing down. By my count from the NVD, around 31,000 CVEs were published in 2023, 41,000 in 2024 and 50,000 in 2025. Nobody patches that many things on the day they land, so attackers get a window, and they use it to go after the same few things: **identities, secrets, data and the endpoints that sit in front of them**.
+The [CVE Program](https://www.cve.org/About/Metrics) recorded 28,961 published CVEs in 2023, 40,077 in 2024 and 48,244 in 2025. Those are disclosures, not attack counts. For an Azure team, the useful question is which of those vulnerabilities could give someone a route to **your identities, secrets, data or the endpoints that protect them**.
 
 In Azure that usually means Key Vaults, storage accounts, internet-facing servers and the control plane itself. The good news is you don't need a huge programme to get decent coverage. You need to tell your tools what matters, switch on the right detections and make sure the loud signals reach a human.
 
