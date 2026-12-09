@@ -152,6 +152,11 @@ document.addEventListener('DOMContentLoaded', function() {
 .post-content .severity-high { --severity-color: #d13438; }
 .post-content .severity-medium { --severity-color: #ff8c00; }
 .post-content .severity-low { --severity-color: #fce100; }
+.post-content .criticality-indicator { display: inline-flex; align-items: center; white-space: nowrap; gap: 0.35rem; }
+.post-content .criticality-meter { display: inline-flex; gap: 2px; }
+.post-content .criticality-block { width: 0.5em; height: 0.5em; border-radius: 1px; background: #d6d6d6; }
+.post-content .criticality-block.is-filled { background: #c8a800; }
+body.dark .post-content .criticality-block:not(.is-filled) { background: #626262; }
 </style>
 <noscript><style>.post-content pre.mermaid:not([data-processed]) { visibility: visible; text-align: left; }</style></noscript>
 <script>

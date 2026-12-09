@@ -52,14 +52,16 @@ A starter list to tag:
 
 | Asset | Why attackers want it | Suggested criticality |
 |---|---|---|
-| Key Vaults holding production secrets, keys and certificates | One vault can unlock many systems | Very High |
-| Storage accounts with sensitive data, backups or Terraform state | Data theft, ransomware and tampering | Very High |
-| Servers hosting identity infrastructure (domain controllers, Entra Connect) | Compromise here is tenant-wide | Very High |
-| Internet-facing VMs, App Services and APIs | The usual initial access route for new CVEs | High |
-| Production databases with sensitive data | Direct data theft | High |
-| Log Analytics and Sentinel workspaces | Attackers love deleting the evidence | High |
-| CI/CD service connections and service principals | Quiet route to production | High |
-| AKS clusters and container registries | Supply chain and lateral movement | Medium to High |
+| Key Vaults holding production secrets, keys and certificates | One vault can unlock many systems | {{< criticality "Very High" >}} |
+| Storage accounts with sensitive data, backups or Terraform state | Data theft, ransomware and tampering | {{< criticality "Very High" >}} |
+| Servers hosting identity infrastructure (domain controllers, Entra Connect) | Compromise here is tenant-wide | {{< criticality "Very High" >}} |
+| Internet-facing VMs, App Services and APIs | The usual initial access route for new CVEs | {{< criticality "High" >}} |
+| Production databases with sensitive data | Direct data theft | {{< criticality "High" >}} |
+| Log Analytics and Sentinel workspaces | Attackers love deleting the evidence | {{< criticality "High" >}} |
+| CI/CD service connections and service principals | Quiet route to production | {{< criticality "High" >}} |
+| AKS clusters and container registries | Supply chain and lateral movement | {{< criticality "Medium" >}} or {{< criticality "High" >}} |
+
+Use **Medium** for lower-impact clusters and registries; choose **High** when they support critical production services.
 
 ## Step 2: Turn on the Defender plans that match
 
