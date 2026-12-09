@@ -138,3 +138,75 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 {{- end }}
+
+{{- /* The footer is cached by the theme, so per-page checks happen in JS rather than in the template. */ -}}
+<style>
+.post-content .mermaid-figure { margin: 1.5rem 0; text-align: center; }
+.post-content pre.mermaid { background: transparent; border: none; padding: 0; margin: 0; overflow-x: auto; white-space: pre; }
+.post-content pre.mermaid:not([data-processed]) { visibility: hidden; min-height: 8rem; }
+.post-content pre.mermaid svg { max-width: 100%; height: auto; }
+.post-content .mermaid-figure figcaption { font-size: 0.85rem; color: var(--secondary); margin-top: 0.5rem; }
+.post-content pre.mermaid .node a { cursor: pointer; }
+</style>
+<noscript><style>.post-content pre.mermaid:not([data-processed]) { visibility: visible; text-align: left; }</style></noscript>
+<script>
+// Loads Mermaid only on pages that contain a diagram, and re-renders on theme toggle.
+(function () {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('pre.mermaid'));
+    if (!nodes.length) return;
+    nodes.forEach(function (n) { n.setAttribute('data-src', n.textContent); });
+
+    function showSource() {
+        nodes.forEach(function (n) { n.style.visibility = 'visible'; });
+    }
+
+    function render() {
+        mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'loose',
+            theme: document.body.classList.contains('dark') ? 'dark' : 'default',
+            fontFamily: getComputedStyle(document.body).fontFamily,
+            flowchart: { curve: 'basis', htmlLabels: true }
+        });
+        nodes.forEach(function (n) {
+            n.removeAttribute('data-processed');
+            n.textContent = n.getAttribute('data-src');
+        });
+        mermaid.run({ nodes: nodes });
+    }
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js';
+    script.integrity = 'sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO';
+    script.crossOrigin = 'anonymous';
+    script.onload = function () {
+        render();
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) toggle.addEventListener('click', function () { setTimeout(render, 0); });
+    };
+    script.onerror = showSource;
+    document.head.appendChild(script);
+})();
+</script>
+
+<style>
+.post-content li:has(> input[type="checkbox"]:checked) { opacity: 0.6; }
+.post-content li > input[type="checkbox"] { cursor: pointer; margin-right: 0.4rem; }
+</style>
+<script>
+// Makes markdown task lists interactive and remembers progress in this browser.
+(function () {
+    var boxes = document.querySelectorAll('.post-content input[type="checkbox"]');
+    if (!boxes.length) return;
+    var prefix = 'checklist:' + location.pathname + ':';
+    boxes.forEach(function (box, i) {
+        var key = prefix + i;
+        box.disabled = false;
+        box.checked = localStorage.getItem(key) === '1';
+        box.addEventListener('change', function () {
+            if (box.checked) localStorage.setItem(key, '1');
+            else localStorage.removeItem(key);
+        });
+    });
+})();
+</script>
