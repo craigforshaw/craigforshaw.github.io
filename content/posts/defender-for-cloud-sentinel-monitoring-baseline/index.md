@@ -284,6 +284,8 @@ You can't stop CVEs from being published, but you can control how quickly you no
 
 Start with the checklist and then iterate. A small baseline that you actually review beats a perfect one that nobody opens.
 
+**AI disclosure:** This post was written with the assistance of AI and reviewed and edited by Craig Forshaw. Check the technical guidance against current Microsoft documentation and your own environment.
+
 ### Useful links
 
 - [Critical asset management](https://learn.microsoft.com/security-exposure-management/critical-asset-management)
